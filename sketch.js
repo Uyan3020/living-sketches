@@ -5,12 +5,11 @@ const HEART_FILES = [
   "assets/heart3.jpg",
 ];
 
-// Adjust (x, y, width, height) within the 2160x1620 scan to frame your heart cleanly
 const HEART_CROP = [500, 60, 1100, 1480];
 const HEART_SCALE = 0.11;
 
 let heartFrames = [];
-let hearts = []; // each item: { x, y, frame, alpha }
+let hearts = []; // each item: { x, y, frame, offset, alpha }
 
 async function setup() {
   createCanvas(800, 500);
@@ -27,16 +26,6 @@ function draw() {
 
   if (heartFrames.length === 0) return;
 
-  // Preview first cropped frame in top-left while tuning HEART_CROP
-  image(
-    heartFrames[0],
-    0,
-    0,
-    heartFrames[0].width * HEART_SCALE,
-    heartFrames[0].height * HEART_SCALE
-  );
-
-  // Spawned hearts draw frame-by-frame, then float up and fade
   for (let i = hearts.length - 1; i >= 0; i--) {
     let h = hearts[i];
     let last = heartFrames.length - 1;
@@ -66,14 +55,6 @@ function draw() {
       hearts.splice(i, 1);
     }
   }
-
-  // Show mouse coordinates to help position/crop
-  push();
-  let txt = round(mouseX) + ", " + round(mouseY);
-  fill(0, 160, 0);
-  noStroke();
-  text(txt, mouseX + 8, mouseY - 8);
-  pop();
 }
 
 function mousePressed() {
